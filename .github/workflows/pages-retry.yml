@@ -1,0 +1,40 @@
+name: Retry a failed Pages deployment
+
+on:
+  workflow_run:
+    # The branch-based Pages workflow and its runs have different display names.
+    workflows: ["pages-build-deployment", "pages build and deployment"]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.workflow_run.event == 'dynamic' &&
+      github.event.workflow_run.path == 'dynamic/pages/pages-build-deployment' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.head_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Retry only the latest main deployment, once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          sleep 20
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          [[ "$head" == "$GITHUB_SHA" ]] || exit 0
+          path="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          state=$(gh api "$path" --jq '[.run_attempt, .conclusion] | @tsv')
+          [[ "$state" == $'1\tfailure' ]] || exit 0
+          gh api --method POST "$path/rerun"
