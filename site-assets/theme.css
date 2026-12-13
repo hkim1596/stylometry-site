@@ -39,3 +39,22 @@ html[data-theme=light] .gradio-container button.primary:hover:not(:disabled){bac
 html[data-theme=light] .wrap footer,html[data-theme=light] .gradio-container [style*="color:#8a8f98"]{color:#5c6877!important}
 @media(max-width:600px){.site-appearance{padding:6px 14px;min-height:44px}.site-appearance select{min-height:32px}}
 @media print{.site-appearance{display:none}}
+
+/* Project pages keep the Center above the appearance controls. */
+.center-strip { width: 100%; background: #852c32; }
+.center-strip a {
+  box-sizing: border-box; display: flex; align-items: center; min-height: 36px;
+  margin: 0 auto; max-width: 1108px; padding: 5px 24px; color: #fff;
+  font: 600 14px/1.4 system-ui, sans-serif; text-decoration: none;
+}
+html[data-theme] .center-strip a { color: #fff; }
+.center-strip a:hover, .center-strip a:focus-visible { text-decoration: underline; }
+.center-strip a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.center-course a { max-width: 1440px; padding-inline: 32px; }
+.center-word a { max-width: 1020px; padding-inline: clamp(16px, 4vw, 48px); }
+html:not(:lang(ko)) .center-course a[lang=ko], html:lang(ko) .center-course a[lang=en],
+.presenting .center-strip, .center-strip[hidden] { display: none; }
+@media (max-width: 900px) { .center-course a { padding-inline: 22px; } }
+@media (max-width: 760px) { .center-strip a { font-size: 13px; } }
+@media (max-width: 600px) { .center-course a { padding-inline: 16px; } }
+@media print { .center-strip { display: none; } }

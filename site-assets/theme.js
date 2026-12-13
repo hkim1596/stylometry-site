@@ -129,6 +129,13 @@
       bar.querySelector('select').value = preference;
       bar.querySelector('select').addEventListener('change', event => set(event.target.value));
     }
+    // The observer can see the body before the first page element is parsed.
+    const strip = document.querySelector('body > .center-strip');
+    if (strip) {
+      if (embedded) strip.hidden = true;
+      else if (strip.previousElementSibling?.classList.contains('site-appearance'))
+        strip.after(strip.previousElementSibling);
+    }
     prepareResults();
   }
   new MutationObserver(() => {
