@@ -63,15 +63,25 @@
   .gbar { flex: 1; background: #eff5fd; border-radius: 4px; height: 14px; overflow: hidden; }
   .gbar span { display: block; height: 100%; background: #2a78d6; border-radius: 4px; }
   .gnum { width: 40px; color: #4b5563; }
-  .profile { display: flex; gap: 20px; align-items: flex-start; }
-  .avatar { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(140deg, #2a78d6, #12203a);
-             color: #fff; font-size: 30px; font-weight: 800; display: flex; align-items: center;
+  .profile { display: flex; gap: 15px; align-items: flex-start; }
+  .profile + .profile { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--site-line); }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(140deg, #2a78d6, #12203a);
+             color: #fff; font-size: 19px; font-weight: 800; display: flex; align-items: center;
              justify-content: center; flex: 0 0 auto; }
   .profile h4 { font-size: 20px; margin-bottom: 2px; }
   .profile .role { color: #4b5563; font-size: 14px; }
-  .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a { font-size: 13px; border: 1px solid #cde2fb; background: #eff5fd; color: #1c5cab;
-              padding: 5px 12px; border-radius: 999px; font-weight: 600; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 5px; font-size: 14px; font-weight: 600; }
+  .contact-links a { overflow-wrap: anywhere; }
+  @media (max-width: 480px) {
+    h1 { font-size: clamp(29px, 8.6vw, 38px); }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: 20px 16px; }
+    .tiles { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tile { padding: 12px 3px; }
+    .tile b { font-size: 20px; }
+    .profile { display: block; }
+    .avatar { display: none; }
+  }
   footer { margin-top: 56px; color: #8a8f98; font-size: 12.5px; border-top: 1px solid #e5e7eb;
             padding-top: 18px; }
 </style></head>
@@ -132,19 +142,29 @@
         Playbooks</b>. Genre by the <i>Annals of English Drama</i>:</p>
       <div style="margin-top:12px"><div class='gline'><span class='gname'>Comedy</span><span class='gbar'><span style='width:100%'></span></span><span class='gnum'>165</span></div><div class='gline'><span class='gname'>Tragedy</span><span class='gbar'><span style='width:72%'></span></span><span class='gnum'>118</span></div><div class='gline'><span class='gname'>History</span><span class='gbar'><span style='width:25%'></span></span><span class='gnum'>41</span></div><div class='gline'><span class='gname'>Masque</span><span class='gbar'><span style='width:24%'></span></span><span class='gnum'>40</span></div><div class='gline'><span class='gname'>Tragicomedy</span><span class='gbar'><span style='width:21%'></span></span><span class='gnum'>34</span></div><div class='gline'><span class='gname'>Civic Pageant</span><span class='gbar'><span style='width:11%'></span></span><span class='gnum'>18</span></div></div>
     </div>
-    <div class="panel">
-      <h3 class="sec">About</h3>
+    <div class="panel" id="contacts">
+      <h3 class="sec">Project contacts</h3>
       <div class="profile">
-        <div class="avatar">HK</div>
+        <div class="avatar" aria-hidden="true">HK</div>
         <div>
-          <h4>Heejin Kim</h4>
-          <div class="role">Associate Professor, Department of English Language and Literature,
-            Kyungpook National University<br>
+          <h4><a href="https://www.digihumeng.org/heejinkim">Heejin Kim</a></h4>
+          <div class="role">Associate Professor, Department of English Language and Literature, Kyungpook National University<br>
             Director, Digital Humanities Engineering Center</div>
-          <div class="links">
-            <a href="https://digihumeng.org/" target="_blank" rel="noopener">digihumeng.org</a>
-            <a href="https://knu.academia.edu/HeejinKim" target="_blank">Academia.edu</a>
-            <a href="https://github.com/hkim1596" target="_blank">GitHub</a>
+          <div class="contact-links">
+            <a href="mailto:hkim1596@knu.ac.kr">hkim1596@knu.ac.kr</a>
+            <a href="https://github.com/hkim1596" aria-label="Heejin Kim on GitHub">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">SK</div>
+        <div>
+          <h4><a href="https://sujinkang.com/">Sujin Kang</a></h4>
+          <div class="role">Research Professor, Kyungpook National University<br>
+            Head of Research, Digital Humanities Engineering Center</div>
+          <div class="contact-links">
+            <a href="mailto:kangsujin@knu.ac.kr">kangsujin@knu.ac.kr</a>
+            <a href="https://orcid.org/0009-0005-7839-5262" aria-label="Sujin Kang on ORCID">ORCID</a>
           </div>
         </div>
       </div>
@@ -156,7 +176,7 @@
   </section>
 
   <section class='panel' style='margin-top:26px'><h3 class='sec'>Referencing this project</h3><p style='font-size:14px;color:#4b5563'>Please cite: Heejin Kim, <i>Interpretable Deep Learning Stylometry of Early Modern English Drama</i>, Kyungpook National University — https://stylometry.digihumeng.org. Code and data accompany a forthcoming article and will be archived openly (with a DOI) upon publication.</p></section>
-<footer><a href="https://stylometry.digihumeng.org/teaching/">Genre case study</a> · Interpretable Deep Learning Stylometry · Heejin Kim · Kyungpook National University ·
+<footer><a href="https://stylometry.digihumeng.org/teaching/">Genre case study</a> · <a href="#contacts">Project contacts</a> · Interpretable Deep Learning Stylometry · Heejin Kim · Kyungpook National University ·
     Texts: EEBO-TCP · Metadata: DEEP · Models fine-tuned from bert-base-uncased</footer>
 </div>
 </body></html>
